@@ -87,7 +87,6 @@ The diagram above illustrates the application's workflow. After successful authe
 LibraryManagement/
 ├── Controllers/          # MVC controllers for each module
 ├── Models/               # Entity Framework Core entity classes
-├── ViewModels/           # View-specific models
 ├── Views/                # Razor Views organized by controller
 ├── Filters/              # Custom action filters (RequireLogin)
 ├── wwwroot/              # Static assets (CSS, JS, Images)
