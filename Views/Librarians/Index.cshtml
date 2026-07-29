@@ -1,0 +1,52 @@
+@model IEnumerable<LibraryManagement.Models.Librarian>
+@{
+    ViewData["Title"] = "Librarians List";
+    int i = 1;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4><i class="bi bi-person-badge me-2"></i>All Librarians</h4>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Librarian</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var librarian in Model)
+            {
+                <tr>
+                    <td>@(i++)</td>
+                    <td>@librarian.Name</td>
+                    <td>@librarian.Age</td>
+                    <td>@librarian.Phone</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@librarian.LibrarianId" class="btn btn-sm btn-light border icon-btn" title="View"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@librarian.LibrarianId" class="btn btn-sm btn-light border icon-btn" title="Edit"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@librarian.LibrarianId" class="btn btn-sm btn-light border icon-btn text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <small class="text-muted">Showing 1 to @Model.Count() of @Model.Count() librarians</small>
+</div>

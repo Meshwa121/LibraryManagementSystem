@@ -1,0 +1,80 @@
+@model IEnumerable<LibraryManagement.Models.Magazine>
+@{
+    ViewData["Title"] = "Magazines List";
+    int i = 1;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4><i class="bi bi-journal-richtext me-2"></i>All Magazines</h4>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Magazine</a>
+</div>
+
+<div class="d-flex gap-2 mb-3">
+    <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" placeholder="Search magazines by name, publisher, or ISSN..." disabled />
+    </div>
+    <select class="form-select" style="max-width:200px;" disabled>
+        <option>All Availability</option>
+    </select>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Magazine Name</th>
+                <th>Publisher</th>
+                <th>ISSN</th>
+                <th>Published</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var magazine in Model)
+            {
+                <tr>
+                    <td>@(i++)</td>
+                    <td>@magazine.MagazineName</td>
+                    <td>@magazine.Publisher</td>
+                    <td>@magazine.ISSN</td>
+                    <td>@magazine.PublishedDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @if (magazine.IsAvailable)
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Borrowed</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@magazine.MagazineId" class="btn btn-sm btn-light border icon-btn" title="View"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@magazine.MagazineId" class="btn btn-sm btn-light border icon-btn" title="Edit"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@magazine.MagazineId" class="btn btn-sm btn-light border icon-btn text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <small class="text-muted">Showing 1 to @Model.Count() of @Model.Count() magazines</small>
+    <div>
+        <button class="btn btn-sm btn-outline-secondary" disabled>Previous</button>
+        <button class="btn btn-sm btn-primary">1</button>
+        <button class="btn btn-sm btn-outline-secondary" disabled>Next</button>
+    </div>
+</div>

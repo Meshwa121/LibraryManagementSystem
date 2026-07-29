@@ -1,0 +1,33 @@
+@model LibraryManagement.Models.Librarian
+@{
+    ViewData["Title"] = "Add Librarian";
+}
+
+<h4 class="mb-4"><i class="bi bi-person-plus me-2"></i>Add Librarian</h4>
+
+<div class="card border-0 shadow-sm p-4" style="max-width:600px;">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Age" class="form-label"></label>
+            <input asp-for="Age" class="form-control" type="number" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Phone" class="form-label"></label>
+            <input asp-for="Phone" class="form-control" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save</button>
+        <a asp-action="Index" class="btn btn-light border">Cancel</a>
+    </form>
+</div>

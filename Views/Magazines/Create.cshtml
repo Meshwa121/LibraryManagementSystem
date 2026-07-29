@@ -1,0 +1,44 @@
+@model LibraryManagement.Models.Magazine
+@{
+    ViewData["Title"] = "Add Magazine";
+}
+
+<h4 class="mb-4"><i class="bi bi-journal-plus me-2"></i>Add Magazine</h4>
+
+<div class="card border-0 shadow-sm p-4" style="max-width:600px;">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="MagazineName" class="form-label"></label>
+            <input asp-for="MagazineName" class="form-control" />
+            <span asp-validation-for="MagazineName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Publisher" class="form-label"></label>
+            <input asp-for="Publisher" class="form-control" />
+            <span asp-validation-for="Publisher" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ISSN" class="form-label"></label>
+            <input asp-for="ISSN" class="form-control" />
+            <span asp-validation-for="ISSN" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PublishedDate" class="form-label"></label>
+            <input asp-for="PublishedDate" class="form-control" />
+            <span asp-validation-for="PublishedDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="IsAvailable" class="form-check-input" />
+            <label asp-for="IsAvailable" class="form-check-label"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save</button>
+        <a asp-action="Index" class="btn btn-light border">Cancel</a>
+    </form>
+</div>

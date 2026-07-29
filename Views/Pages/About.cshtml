@@ -1,0 +1,115 @@
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<h4 class="mb-4"><i class="bi bi-info-circle me-2"></i>About This Project</h4>
+
+<div class="card border-0 shadow-sm p-4 mb-4">
+    <h5>Library Management System</h5>
+    <p class="text-muted mb-0">
+        A full-stack library management application built with ASP.NET Core MVC and Entity Framework Core,
+        designed to manage books, magazines, newspapers, members, librarians, categories, and borrowing transactions
+        through a unified admin dashboard.
+    </p>
+</div>
+
+<h5 class="mb-3">Modules Implemented</h5>
+<div class="row g-3">
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-house-door me-2" style="font-size:1.3rem; color:#0d6efd;"></i>
+                <strong>Dashboard</strong>
+            </div>
+            <p class="text-muted small mb-0">Live overview of library statistics and recent borrowing activity.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-box-arrow-in-right me-2" style="font-size:1.3rem; color:#6f42c1;"></i>
+                <strong>Login / Logout</strong>
+            </div>
+            <p class="text-muted small mb-0">Session-based authentication against real login records in the database.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-book me-2" style="font-size:1.3rem; color:#0d6efd;"></i>
+                <strong>Books</strong>
+            </div>
+            <p class="text-muted small mb-0">Full CRUD, cover thumbnails via Open Library API, availability status.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-journal-richtext me-2" style="font-size:1.3rem; color:#6610f2;"></i>
+                <strong>Magazines</strong>
+            </div>
+            <p class="text-muted small mb-0">Full CRUD for magazine records (name, publisher, ISSN, published date).</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-newspaper me-2" style="font-size:1.3rem; color:#fd7e14;"></i>
+                <strong>Newspapers</strong>
+            </div>
+            <p class="text-muted small mb-0">Full CRUD for newspaper records, same structure as Magazines.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-people me-2" style="font-size:1.3rem; color:#198754;"></i>
+                <strong>Members</strong>
+            </div>
+            <p class="text-muted small mb-0">Full CRUD for library members (students), managing contact details.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-person-badge me-2" style="font-size:1.3rem; color:#20c997;"></i>
+                <strong>Librarians</strong>
+            </div>
+            <p class="text-muted small mb-0">Full CRUD for library staff records.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-tag me-2" style="font-size:1.3rem; color:#d63384;"></i>
+                <strong>Categories</strong>
+            </div>
+            <p class="text-muted small mb-0">Full CRUD for organizing catalog items by category.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm p-3 h-100">
+            <div class="d-flex align-items-center mb-2">
+                <i class="bi bi-arrow-left-right me-2" style="font-size:1.3rem; color:#dc3545;"></i>
+                <strong>Transactions</strong>
+            </div>
+            <p class="text-muted small mb-0">Borrow and return workflow, automatically updates book availability.</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary">
+        <i class="bi bi-house-door me-1"></i>Back to Dashboard
+    </a>
+</div>

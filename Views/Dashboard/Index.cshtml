@@ -1,0 +1,101 @@
+@model LibraryManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h4 class="mb-4"><i class="bi bi-house-door me-2"></i>Dashboard</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm p-3 text-center">
+            <i class="bi bi-book" style="font-size:1.8rem; color:#0d6efd;"></i>
+            <h3 class="mt-2 mb-0">@Model.TotalBooks</h3>
+            <small class="text-muted">Books</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm p-3 text-center">
+            <i class="bi bi-journal-richtext" style="font-size:1.8rem; color:#6610f2;"></i>
+            <h3 class="mt-2 mb-0">@Model.TotalMagazines</h3>
+            <small class="text-muted">Magazines</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm p-3 text-center">
+            <i class="bi bi-newspaper" style="font-size:1.8rem; color:#fd7e14;"></i>
+            <h3 class="mt-2 mb-0">@Model.TotalNewspapers</h3>
+            <small class="text-muted">Newspapers</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm p-3 text-center">
+            <i class="bi bi-people" style="font-size:1.8rem; color:#198754;"></i>
+            <h3 class="mt-2 mb-0">@Model.TotalMembers</h3>
+            <small class="text-muted">Members</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm p-3 text-center">
+            <i class="bi bi-person-badge" style="font-size:1.8rem; color:#20c997;"></i>
+            <h3 class="mt-2 mb-0">@Model.TotalLibrarians</h3>
+            <small class="text-muted">Librarians</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm p-3 text-center">
+            <i class="bi bi-tag" style="font-size:1.8rem; color:#d63384;"></i>
+            <h3 class="mt-2 mb-0">@Model.TotalCategories</h3>
+            <small class="text-muted">Categories</small>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card border-0 shadow-sm p-3 text-center">
+            <i class="bi bi-arrow-left-right" style="font-size:1.8rem; color:#dc3545;"></i>
+            <h3 class="mt-2 mb-0">@Model.ActiveBorrows</h3>
+            <small class="text-muted">Active Borrows</small>
+        </div>
+    </div>
+</div>
+
+<h5 class="mb-3"><i class="bi bi-clock-history me-2"></i>Recent Activity</h5>
+<div class="card border-0 shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Book</th>
+                <th>Borrower</th>
+                <th>Borrow Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RecentActivity.Any())
+            {
+                @foreach (var item in Model.RecentActivity)
+                {
+                    <tr>
+                        <td>@item.BookTitle</td>
+                        <td>@item.BorrowerName</td>
+                        <td>@item.BorrowDate.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            @if (item.ReturnDate.HasValue)
+                            {
+                                <span class="badge bg-success">Returned</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Borrowed</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted py-3">No recent activity yet.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

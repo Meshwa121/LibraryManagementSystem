@@ -1,0 +1,19 @@
+@model LibraryManagement.Models.Book
+@{
+    ViewData["Title"] = "Delete Book";
+}
+
+<h2>Delete Book</h2>
+<div class="alert alert-danger">Are you sure you want to delete this book?</div>
+
+<dl>
+    <dt>Title</dt><dd>@Model.Title</dd>
+    <dt>Author</dt><dd>@Model.Author</dd>
+    <dt>ISBN</dt><dd>@Model.ISBN</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="BookId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

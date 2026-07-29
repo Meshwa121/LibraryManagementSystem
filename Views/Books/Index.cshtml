@@ -1,0 +1,89 @@
+@model IEnumerable<LibraryManagement.Models.Book>
+@{
+    ViewData["Title"] = "Books List";
+    int i = 1;
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4><i class="bi bi-collection me-2"></i>All Books</h4>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Book</a>
+</div>
+
+<div class="d-flex gap-2 mb-3">
+    <div class="input-group">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control" placeholder="Search books by title, author, or ISBN..." disabled />
+    </div>
+    <select class="form-select" style="max-width:200px;" disabled>
+        <option>All Availability</option>
+    </select>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <table class="table table-hover mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Published</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@(i++)</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                        <div class="book-thumb">
+                        <img src="https://covers.openlibrary.org/b/isbn/@(book.ISBN)-S.jpg" alt="@book.Title"
+                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="book-thumb-fallback" style="display:none;"><i class="bi bi-book"></i></div>
+                        </div>
+                    <span>@book.Title</span>
+                      </div>
+                    </td>
+                    <td>@book.Author</td>
+                    <td>@book.ISBN</td>
+                    <td>@book.PublishedDate.ToString("yyyy-MM-dd")</td>
+                    <td>
+                        @if (book.IsAvailable)
+                        {
+                            <span class="badge bg-success">Available</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Borrowed</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@book.BookId" class="btn btn-sm btn-light border icon-btn" title="View"><i class="bi bi-eye"></i></a>
+                        <a asp-action="Edit" asp-route-id="@book.BookId" class="btn btn-sm btn-light border icon-btn" title="Edit"><i class="bi bi-pencil"></i></a>
+                        <a asp-action="Delete" asp-route-id="@book.BookId" class="btn btn-sm btn-light border icon-btn text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <small class="text-muted">Showing 1 to @Model.Count() of @Model.Count() books</small>
+    <div>
+        <button class="btn btn-sm btn-outline-secondary" disabled>Previous</button>
+        <button class="btn btn-sm btn-primary">1</button>
+        <button class="btn btn-sm btn-outline-secondary" disabled>Next</button>
+    </div>
+</div>

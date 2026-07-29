@@ -1,0 +1,28 @@
+@model LibraryManagement.Models.Category
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<h4 class="mb-4"><i class="bi bi-pencil-square me-2"></i>Edit Category</h4>
+
+<div class="card border-0 shadow-sm p-4" style="max-width:600px;">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="CategoryId" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="CategoryName" class="form-label"></label>
+            <input asp-for="CategoryName" class="form-control" />
+            <span asp-validation-for="CategoryName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save Changes</button>
+        <a asp-action="Index" class="btn btn-light border">Cancel</a>
+    </form>
+</div>
